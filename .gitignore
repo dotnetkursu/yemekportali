@@ -7,50 +7,95 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/main/Dotnet.gitignore
 
-# Build results
-[Dd]ebug/
-[Dd]ebugPublic/
-[Rr]elease/
-[Rr]eleases/
-x64/
-x86/
-[Ww][Ii][Nn]32/
-[Aa][Rr][Mm]/
-[Aa][Rr][Mm]64/
-bld/
-[Bb]in/
-[Oo]bj/
-[Ll]og/
-[Ll]ogs/
+## Build results
+bin/
+obj/
+out/
 
-# .NET Core
-project.lock.json
-project.fragment.lock.json
-artifacts/
+## Visual Studio files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
 
-# ASP.NET Scaffolding
+## Rider / JetBrains
+.idea/
+*.sln.iml
+
+## VS Code
+.vscode/
+
+## Logs
+*.log
+
+## ASP.NET Scaffolding
 ScaffoldingReadMe.txt
 
-# NuGet Packages
+## Entity Framework
+Migrations/*.Designer.cs
+Migrations/*Snapshot.cs
+
+## Publish output
+publish/
+*.publishproj
+
+## IIS / Express
+.vs/
+iisexpress/
+*.vspscc
+*.vssscc
+
+## NuGet
+packages/
 *.nupkg
-# NuGet Symbol Packages
 *.snupkg
+.nuget/
 
-# Others
-~$*
-*~
-CodeCoverage/
+## Node modules (eğer frontend varsa)
+node_modules/
 
-# MSBuild Binary and Structured Log
-*.binlog
+## Environment files
+.env
+.env.*
 
-# MSTest test Results
-[Tt]est[Rr]esult*/
-[Bb]uild[Ll]og.*
+## Secrets
+appsettings.Development.json
+appsettings.*.Development.json
 
-# NUnit
-*.VisualState.xml
-TestResult.xml
-nunit-*.xml
+## OS files
+.DS_Store
+Thumbs.db
 
-.vsidx
+## Coverage / Test
+TestResults/
+*.coverage
+*.coveragexml
+
+## Resharper
+_ReSharper*/
+*.DotSettings.user
+
+## Logs & temp
+*.tmp
+*.temp
+
+## Docker (kullanıyorsan)
+docker-compose.override.yml
+
+## Azure
+*.azurePubxml
+
+## SQL Server
+*.mdf
+*.ldf
+
+## Backup
+*.bak
+*.backup
+
+## JetBrains Rider cache
+.idea/
+
+## dotnet watch
+.hotreload/
