@@ -1,0 +1,31 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data.SqlClient;
+
+namespace Yemek
+{
+    public partial class Yemekler : System.Web.UI.Page
+    {
+        SqlSinifi bgl = new SqlSinifi();
+
+        string kategoriid;
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            kategoriid = Request.QueryString["KategoriId"] ?? "1";
+
+            SqlCommand komut = new SqlCommand("SELECT * FROM Tbl_Yemekler WHERE KategoriId=@p1", bgl.Baglanti());
+            komut.Parameters.AddWithValue("@p1", kategoriid);
+            SqlDataReader oku = komut.ExecuteReader();
+            DataList2.DataSource = oku;
+            DataList2.DataBind();
+
+            bgl.Baglanti().Close();
+
+        }
+    }
+}

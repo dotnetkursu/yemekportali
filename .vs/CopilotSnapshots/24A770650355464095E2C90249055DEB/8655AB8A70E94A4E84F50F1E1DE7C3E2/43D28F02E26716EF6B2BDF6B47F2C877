@@ -1,0 +1,182 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="Yemek.Admin" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style>
+        /* Genel sıfırlama */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* Sayfa kapsayıcı */
+        form > div {
+            width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+        }
+
+        /* Header */
+        .header {
+            height: 150px;
+            background-color: #e74c3c;
+            display: flex;
+            justify-content: center; /* yatay ortalama */
+            align-items: center;     /* dikey ortalama */
+        }
+
+        img {
+            height: 140px;
+        }
+
+        /* Menü */
+        .menu {
+            background-color: #2c3e50;
+        }
+
+        .menu ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .menu ul li {
+            padding: 15px 25px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .menu ul li:hover {
+            background-color: #34495e;
+        }
+
+        /* Ana alan */
+        .main {
+            display: flex;
+            min-height: 500px;
+        }
+
+        /* Sol panel */
+        .left {
+            width: 250px;
+            background-color: #ecf0f1;
+            padding: 15px;
+        }
+
+        /* İçerik alanı */
+        .content {
+            flex: 1;
+            padding: 20px;
+            background-color: #ffffff;
+            border-left: 1px solid #ddd;
+        }
+
+        /* Menü */
+        .menu {
+            background-color: #2c3e50;
+            color: floralwhite;
+            font-weight: 600;
+            text-align: center;
+        }
+        .menu h1 {
+            color: floralwhite;
+            font-weight: 600;
+        }
+
+        .menu ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .menu ul li {
+            border-right: 1px solid #34495e;
+        }
+
+        .menu ul li:last-child {
+            border-right: none;
+        }
+
+        .menu ul li a {
+            display: block;
+            padding: 15px 25px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .menu ul li a:hover {
+            background-color: #34495e;
+            color: #f1c40f;
+        }
+
+        /* Aktif menü (isteğe bağlı) */
+        .menu ul li a.active {
+            background-color: #1abc9c;
+            color: #fff;
+        }
+
+        /* Responsive (isteğe bağlı) */
+        @media (max-width: 1024px) {
+            form > div {
+                width: 100%;
+            }
+
+            .main {
+                flex-direction: column;
+            }
+
+            .left {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <div class="header"><img src="/assets/images/logo.png" class="" /></div>
+            <div class="menu">
+                <h1>YÖNETİM PANELİ</h1>
+            </div>
+
+            <div class="main">
+                <div class="left">
+                    <a href="AKategoriler.aspx">
+                        KATEGORİLER
+                    </a><br />
+                    <a href="AYemekler.aspx">
+                        YEMEKLER
+                    </a><br />
+                    <a href="AYorumlar.aspx">
+                        YORUMLAR
+                    </a>
+                    <br />
+                    <a href="AIletisim.aspx">
+                        İLETİŞİM
+                    </a>
+                    <br />
+                    <a href="ATarifOnerileri.aspx">
+                        ÖNERİLER
+                    </a>
+                </div>
+                <div class="content">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+            
+        </div>
+    </form>
+</body>
+</html>
